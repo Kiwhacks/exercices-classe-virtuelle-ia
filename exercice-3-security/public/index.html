@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercice 3 — Sécurité</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Exercice 3 — Sécurité</h1>
+          <p class="muted">
+            Corrige 3 failles : SQLi, IDOR, XSS. (App volontairement
+            vulnérable.)
+          </p>
+        </div>
+        <span class="pill">http://localhost:3003</span>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <div class="card-title">Connexion</div>
+          <form id="loginForm" class="form">
+            <label class="field">
+              <span>Email</span>
+              <input
+                name="email"
+                placeholder="alice@example.com"
+                value="alice@example.com"
+              />
+            </label>
+            <label class="field">
+              <span>Mot de passe</span>
+              <input
+                name="password"
+                type="password"
+                placeholder="alice123"
+                value="alice123"
+              />
+            </label>
+            <div class="row">
+              <button class="btn" type="submit">Se connecter</button>
+              <button id="logout" class="btn secondary" type="button">
+                Déconnexion
+              </button>
+              <span id="auth" class="pill subtle">Non connecté</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Recherche</div>
+          <div class="row">
+            <input id="q" placeholder="Tape un mot… (ex: confidentiel)" />
+            <button id="search" class="btn secondary" type="button">
+              Rechercher
+            </button>
+          </div>
+          <pre id="searchOut" class="code">{}</pre>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <div class="card-title">Mes documents</div>
+          <div id="docs" class="list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Détails + commentaires</div>
+          <pre id="docOut" class="code">{}</pre>
+
+          <div class="divider"></div>
+
+          <form id="commentForm" class="row">
+            <input id="comment" placeholder="Laisse un commentaire…" />
+            <button class="btn" type="submit">Envoyer</button>
+          </form>
+          <div id="comments" class="comments"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "exercice-2-form-validation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Exercice 2 - Validation de formulaire (front + back) à rendre robuste.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
+
+

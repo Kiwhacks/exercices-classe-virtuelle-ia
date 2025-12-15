@@ -1,0 +1,16 @@
+{
+  "name": "exercice-1-perf-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Exercice 1 - API REST volontairement lente (problèmes de performance) + front simple.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "express": "^4.19.2"
+  }
+}
+
+

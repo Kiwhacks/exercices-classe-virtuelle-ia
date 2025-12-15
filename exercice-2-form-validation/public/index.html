@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercice 2 — Validation</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Exercice 2 — Validation de formulaire</h1>
+          <p class="muted">
+            Rendre l’inscription robuste : validation client + validation
+            serveur.
+          </p>
+        </div>
+        <span class="pill">http://localhost:3002</span>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <div class="card-title">Inscription</div>
+          <form id="form" class="form">
+            <label class="field">
+              <span>Email</span>
+              <input name="email" placeholder="prenom.nom@example.com" />
+              <small class="error" data-err="email"></small>
+            </label>
+
+            <label class="field">
+              <span>Mot de passe</span>
+              <input name="password" placeholder="ex: MonMotDePasse123" />
+              <small class="error" data-err="password"></small>
+            </label>
+
+            <label class="field">
+              <span>Confirmation</span>
+              <input
+                name="passwordConfirm"
+                placeholder="ex: MonMotDePasse123"
+              />
+              <small class="error" data-err="passwordConfirm"></small>
+            </label>
+
+            <div class="row">
+              <label class="field">
+                <span>Âge</span>
+                <input name="age" placeholder="ex: 27 (ou n'importe quoi)" />
+                <small class="error" data-err="age"></small>
+              </label>
+              <label class="field">
+                <span>Code postal</span>
+                <input name="postalCode" placeholder="ex: 75001" />
+                <small class="error" data-err="postalCode"></small>
+              </label>
+            </div>
+
+            <label class="checkbox">
+              <input name="acceptTerms" type="checkbox" />
+              <span>J’accepte les conditions générales</span>
+            </label>
+            <small class="error" data-err="acceptTerms"></small>
+
+            <div class="row">
+              <button class="btn" type="submit">Créer le compte</button>
+              <button id="refresh" class="btn secondary" type="button">
+                Rafraîchir la liste
+              </button>
+              <span id="status" class="pill subtle">—</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Utilisateurs (debug)</div>
+          <pre id="users" class="code">{ "items": [] }</pre>
+        </div>
+      </section>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercice 1 — Perf API</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Exercice 1 — API REST (Performance)</h1>
+          <p class="muted">
+            Cette API est volontairement lente. Mesure, identifie les hotspots,
+            puis optimise sans casser les résultats.
+          </p>
+        </div>
+        <span class="pill">http://localhost:3001</span>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <button id="load" class="btn">Charger les utilisateurs</button>
+          <button id="clear" class="btn secondary">Vider</button>
+        </div>
+        <div class="row small">
+          <span id="timing" class="pill subtle">—</span>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <div class="card-title">Résultats</div>
+          <div id="results" class="list"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Détails</div>
+          <pre id="detail" class="code">{}</pre>
+        </div>
+      </section>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
