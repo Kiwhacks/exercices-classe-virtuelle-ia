@@ -21,7 +21,8 @@ function renderList(payload) {
   const header = document.createElement("div");
   header.className = "muted";
   header.textContent = `Total: ${payload.total} (sans pagination)`;
-  root.appendChild(header);
+  const frag = document.createDocumentFragment();
+  frag.appendChild(header);
 
   for (const u of payload.items) {
     const item = document.createElement("div");
@@ -39,8 +40,9 @@ function renderList(payload) {
 
     item.appendChild(left);
     item.appendChild(btn);
-    root.appendChild(item);
+    frag.appendChild(item);
   }
+  root.appendChild(frag);
 }
 
 $("#load").addEventListener("click", async () => {
